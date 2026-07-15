@@ -1,5 +1,4 @@
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { StatCardComponent } from '../../../shared/components/stat-card/stat-card.component';
@@ -7,7 +6,7 @@ import { StatCardComponent } from '../../../shared/components/stat-card/stat-car
 @Component({
   selector: 'app-campaign-detail',
   standalone: true,
-  imports: [PageHeaderComponent, StatusBadgeComponent, StatCardComponent, RouterLink],
+  imports: [PageHeaderComponent, StatusBadgeComponent, StatCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="steg-page">
