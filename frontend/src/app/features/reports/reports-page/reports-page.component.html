@@ -1,0 +1,18 @@
+    <div class="steg-page">
+      <app-page-header title="Rapports et statistiques" description="Consultez les indicateurs et exportez les rapports">
+        <div class="export-btns">
+          <button class="btn-outline"><i class="pi pi-file-pdf"></i> PDF</button>
+          <button class="btn-outline"><i class="pi pi-file-excel"></i> Excel</button>
+        </div>
+      </app-page-header>
+      <div class="stats-grid">
+        @for (s of stats; track s.label) {
+          <div class="stat-card"><span class="sv">{{ s.value }}</span><span class="sl">{{ s.label }}</span></div>
+        }
+      </div>
+      <div class="charts-grid">
+        <div class="steg-card"><h3>Candidatures par mois</h3><div class="chart-ph"><i class="pi pi-chart-bar"></i></div></div>
+        <div class="steg-card"><h3>Répartition par domaine</h3><div class="chart-ph"><i class="pi pi-chart-pie"></i></div></div>
+      </div>
+    </div>
+  

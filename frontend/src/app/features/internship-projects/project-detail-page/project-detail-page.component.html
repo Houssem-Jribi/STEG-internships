@@ -1,0 +1,42 @@
+    <div class="steg-page">
+      <app-page-header title="Développement d'un système de supervision SCADA" description="Projet de fin d'études — Dir. Distribution Électricité">
+        <button class="btn-outline"><i class="pi pi-pencil"></i> Modifier</button>
+      </app-page-header>
+      <div class="detail-stats">
+        <app-stat-card label="Postes" [value]="2" icon="pi pi-users" iconColor="var(--steg-primary)" iconBg="var(--steg-primary-light)" />
+        <app-stat-card label="Candidatures" [value]="8" icon="pi pi-inbox" iconColor="var(--steg-success)" iconBg="var(--steg-success-bg)" />
+        <app-stat-card label="Jours restants" [value]="44" icon="pi pi-calendar" iconColor="var(--steg-warning)" iconBg="var(--steg-warning-bg)" />
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        @for (tab of tabs; track tab.key) {
+          <button class="tab" [class.active]="activeTab() === tab.key" (click)="activeTab.set(tab.key)">{{ tab.label }}</button>
+        }
+      </div>
+
+      <div class="steg-card">
+        @if (activeTab() === 'overview') {
+          <div class="detail-grid">
+            <div class="detail-field"><span class="df-label">Référence</span><span class="df-value"><code>PRJ-2027-001</code></span></div>
+            <div class="detail-field"><span class="df-label">Type</span><span class="df-value">PFE</span></div>
+            <div class="detail-field"><span class="df-label">Domaine</span><span class="df-value">Génie électrique</span></div>
+            <div class="detail-field"><span class="df-label">Statut</span><span class="df-value"><app-status-badge status="PUBLISHED" /></span></div>
+            <div class="detail-field"><span class="df-label">Unité</span><span class="df-value">Dir. Distribution Électricité</span></div>
+            <div class="detail-field"><span class="df-label">Lieu</span><span class="df-value">Tunis — Siège central</span></div>
+            <div class="detail-field"><span class="df-label">Période</span><span class="df-value">01 mars — 31 août 2027</span></div>
+            <div class="detail-field"><span class="df-label">Encadrant</span><span class="df-value">M. Mohamed Trabelsi</span></div>
+          </div>
+          <div style="margin-top: 1.5rem;"><h4 class="section-lbl">Objectifs</h4><p class="text-content">Concevoir et développer un système de supervision SCADA pour le suivi en temps réel du réseau de distribution électrique.</p></div>
+          <div style="margin-top: 1rem;"><h4 class="section-lbl">Missions</h4><ul class="mission-list"><li>Analyse de l'architecture réseau existante</li><li>Conception de l'interface de supervision</li><li>Développement du module d'acquisition de données</li><li>Tests et mise en service</li></ul></div>
+          <div style="margin-top: 1rem;"><h4 class="section-lbl">Compétences requises</h4><div class="skill-tags">@for (s of skills; track s) {<span class="skill-tag">{{ s }}</span>}</div></div>
+        }
+        @if (activeTab() === 'applications') {
+          <p style="color: var(--steg-text-muted); padding: 2rem; text-align: center;">8 candidatures reçues — Consultez le module Candidatures pour les détails.</p>
+        }
+        @if (activeTab() === 'capacity') {
+          <p style="color: var(--steg-text-muted); padding: 2rem; text-align: center;">Capacité : 2 postes — 0 affecté — 2 disponibles</p>
+        }
+      </div>
+    </div>
+  

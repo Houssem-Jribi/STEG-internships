@@ -1,0 +1,90 @@
+    <div class="login-page">
+      <div class="login-card">
+        <!-- Brand -->
+        <div class="login-brand">
+          <img src="assets/branding/steg-logo.png" alt="STEG" class="login-logo" />
+          <h1 class="login-title">STEG Internships 360</h1>
+          <p class="login-subtitle">Plateforme de gestion centralisée des stages</p>
+        </div>
+
+        <!-- Form -->
+        <form class="login-form" (ngSubmit)="onLogin()">
+          @if (error()) {
+            <div class="login-error">
+              <i class="pi pi-exclamation-circle"></i>
+              {{ error() }}
+            </div>
+          }
+
+          <div class="form-field">
+            <label for="email">Adresse e-mail</label>
+            <div class="input-wrapper">
+              <i class="pi pi-envelope input-icon"></i>
+              <input
+                id="email"
+                type="email"
+                [(ngModel)]="email"
+                name="email"
+                placeholder="nom@steg.tn"
+                required
+                [disabled]="loading()"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="password">Mot de passe</label>
+            <div class="input-wrapper">
+              <i class="pi pi-lock input-icon"></i>
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                [(ngModel)]="password"
+                name="password"
+                placeholder="Votre mot de passe"
+                required
+                [disabled]="loading()"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="showPassword.update(v => !v)"
+                [attr.aria-label]="showPassword() ? 'Masquer' : 'Afficher'"
+              >
+                <i [class]="showPassword() ? 'pi pi-eye-slash' : 'pi pi-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="login-btn" [disabled]="loading()">
+            @if (loading()) {
+              <i class="pi pi-spinner pi-spin"></i>
+              Connexion en cours...
+            } @else {
+              <i class="pi pi-sign-in"></i>
+              Se connecter
+            }
+          </button>
+        </form>
+
+        <a routerLink="/" class="back-link">
+          <i class="pi pi-arrow-left"></i>
+          Retour au portail public
+        </a>
+
+        <!-- Demo accounts -->
+        <details class="demo-section">
+          <summary class="demo-toggle">Comptes de démonstration</summary>
+          <div class="demo-accounts">
+            @for (account of demoAccounts; track account.email) {
+              <button class="demo-account" (click)="fillDemo(account.email)">
+                <div class="demo-role">{{ account.role }}</div>
+                <div class="demo-email">{{ account.email }}</div>
+              </button>
+            }
+            <p class="demo-hint">Mot de passe : <code>demo123</code></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  

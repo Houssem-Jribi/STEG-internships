@@ -1,0 +1,3 @@
+<div class="steg-page"><app-page-header title="Indemnités" description="Gestion confidentielle des indemnités de stage — Accès réservé RH" />
+    <div class="steg-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Stagiaire</th><th>Période</th><th>Montant</th><th>Date paiement</th><th>Référence</th><th>Statut</th></tr></thead>
+    <tbody>@for (a of allowances; track a.intern) {<tr><td><strong>{{ a.intern }}</strong></td><td>{{ a.period }}</td><td>{{ a.amount }} TND</td><td>{{ a.paymentDate }}</td><td><code class="ref">{{ a.reference }}</code></td><td><app-status-badge [status]="a.status" /></td></tr>}</tbody></table></div></div></div>

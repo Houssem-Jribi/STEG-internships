@@ -1,0 +1,11 @@
+    .table-wrap { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th { text-align: left; padding: .6rem .75rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; color: var(--steg-text-muted); border-bottom: 2px solid var(--steg-border-light); }
+    .data-table td { padding: .7rem .75rem; border-bottom: 1px solid var(--steg-border-light); font-size: .85rem; }
+    .data-table tbody tr:hover { background: var(--steg-surface-hover); }
+    .action-badge { font-size: .7rem; font-weight: 600; padding: .15rem .4rem; border-radius: 4px; }
+    .action-badge[data-type="CREATE"] { background: var(--steg-success-bg); color: var(--steg-success); }
+    .action-badge[data-type="UPDATE"] { background: var(--steg-primary-light); color: var(--steg-primary); }
+    .action-badge[data-type="DELETE"] { background: var(--steg-danger-bg); color: var(--steg-danger); }
+    .action-badge[data-type="LOGIN"] { background: var(--steg-warning-bg); color: var(--steg-warning); }
+  

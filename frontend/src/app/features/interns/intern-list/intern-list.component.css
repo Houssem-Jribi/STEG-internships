@@ -1,0 +1,9 @@
+    .table-wrap { overflow-x: auto; } .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th { text-align: left; padding: 0.6rem 0.75rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--steg-text-muted); border-bottom: 2px solid var(--steg-border-light); letter-spacing: 0.04em; }
+    .data-table td { padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--steg-border-light); font-size: 0.85rem; }
+    .data-table tbody tr:hover { background: var(--steg-surface-hover); }
+    .ref { font-size: 0.75rem; background: var(--steg-background); padding: 0.15rem 0.4rem; border-radius: 4px; }
+    .progress-wrap { height: 6px; background: var(--steg-border-light); border-radius: 3px; overflow: hidden; width: 80px; display: inline-block; vertical-align: middle; }
+    .progress-bar { height: 100%; background: var(--steg-primary); border-radius: 3px; }
+    .progress-text { font-size: 0.7rem; color: var(--steg-text-muted); margin-left: 0.3rem; }
+  

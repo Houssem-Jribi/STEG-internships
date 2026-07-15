@@ -1,0 +1,20 @@
+    <div class="layout" [class.sidebar-collapsed]="sidebarCollapsed()" [class.sidebar-mobile-open]="mobileOpen()">
+      <app-sidebar
+        [collapsed]="sidebarCollapsed()"
+        [mobileOpen]="mobileOpen()"
+        (toggleCollapse)="toggleSidebar()"
+        (closeMobile)="mobileOpen.set(false)"
+      />
+      <div class="layout-main">
+        <app-topbar
+          (toggleSidebar)="onToggle()"
+        />
+        <main class="layout-content">
+          <router-outlet />
+        </main>
+      </div>
+      @if (mobileOpen()) {
+        <div class="layout-overlay" (click)="mobileOpen.set(false)"></div>
+      }
+    </div>
+  

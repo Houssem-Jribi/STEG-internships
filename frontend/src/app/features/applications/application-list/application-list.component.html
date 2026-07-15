@@ -1,0 +1,39 @@
+    <div class="steg-page">
+      <app-page-header title="Candidatures" description="Suivez et traitez les candidatures reçues">
+        <button class="btn-outline"><i class="pi pi-download"></i> Exporter</button>
+      </app-page-header>
+      <div class="steg-card">
+        <div class="table-toolbar">
+          <div class="search-box"><i class="pi pi-search"></i><input type="text" placeholder="Rechercher par nom, référence..." (input)="onSearch($event)" /></div>
+          <div class="filter-chips">
+            @for (s of ['SUBMITTED','UNDER_REVIEW','PRESELECTED','ACCEPTED','REJECTED']; track s) {
+              <button class="chip" [class.active]="filter() === s" (click)="toggleFilter(s)">{{ labels[s] }}</button>
+            }
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Référence</th><th>Candidat</th><th>Projet</th><th>Université</th><th>Soumise le</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (a of filtered(); track a.id) {
+                <tr>
+                  <td><code class="ref">{{ a.ref }}</code></td>
+                  <td><strong>{{ a.name }}</strong></td>
+                  <td class="text-truncate">{{ a.project }}</td>
+                  <td>{{ a.university }}</td>
+                  <td>{{ a.date }}</td>
+                  <td><app-status-badge [status]="a.status" /></td>
+                  <td>
+                    <div class="actions">
+                      <button class="icon-btn" [routerLink]="['/app/candidatures', a.id]" title="Détails"><i class="pi pi-eye"></i></button>
+                      <button class="icon-btn" title="Présélectionner"><i class="pi pi-check"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty { <tr><td colspan="7" class="empty-cell">Aucune candidature</td></tr> }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  

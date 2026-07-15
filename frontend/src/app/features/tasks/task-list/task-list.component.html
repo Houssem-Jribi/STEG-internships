@@ -1,0 +1,20 @@
+    <div class="steg-page">
+      <app-page-header title="Tâches" description="Gérez les tâches et missions des stagiaires">
+        <button class="btn-primary"><i class="pi pi-plus"></i> Nouvelle tâche</button>
+      </app-page-header>
+      <div class="view-toggle"><button class="vt" [class.active]="view() === 'list'" (click)="view.set('list')"><i class="pi pi-list"></i> Liste</button><button class="vt" [class.active]="view() === 'kanban'" (click)="view.set('kanban')"><i class="pi pi-th-large"></i> Kanban</button></div>
+      @if (view() === 'list') {
+        <div class="steg-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Tâche</th><th>Stagiaire</th><th>Priorité</th><th>Échéance</th><th>Statut</th></tr></thead>
+          <tbody>@for (t of tasks; track t.title) {<tr><td><strong>{{ t.title }}</strong></td><td>{{ t.intern }}</td><td><span class="priority" [attr.data-p]="t.priority">{{ t.priorityLabel }}</span></td><td>{{ t.due }}</td><td><app-status-badge [status]="t.status" /></td></tr>}</tbody></table></div></div>
+      } @else {
+        <div class="kanban">
+          @for (col of kanbanCols; track col.status) {
+            <div class="kanban-col"><div class="kanban-header">{{ col.label }} <span class="kanban-count">{{ getTasksByStatus(col.status).length }}</span></div>
+              @for (t of getTasksByStatus(col.status); track t.title) {
+                <div class="kanban-card"><strong>{{ t.title }}</strong><span class="kanban-intern">{{ t.intern }}</span><span class="kanban-due">{{ t.due }}</span></div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>

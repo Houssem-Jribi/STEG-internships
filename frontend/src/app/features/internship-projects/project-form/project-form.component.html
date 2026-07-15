@@ -1,0 +1,45 @@
+    <div class="steg-page">
+      <app-page-header title="Nouveau projet de stage" description="Créez et publiez un nouveau projet de stage" />
+      <div class="steg-card" style="max-width: 800px;">
+        <form class="form-layout" (ngSubmit)="onSubmit()">
+          <div class="form-section"><h3>Informations générales</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Titre *</label><input type="text" [(ngModel)]="f.title" name="title" required placeholder="Titre du projet" /></div>
+              <div class="form-group"><label>Campagne</label><select [(ngModel)]="f.campaign" name="campaign"><option value="">-- Sélectionner --</option><option value="CAMP-2027-001">Campagne Été 2027</option><option value="CAMP-2027-002">Campagne PFE 2027</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Type de stage *</label><select [(ngModel)]="f.type" name="type" required><option value="">-- Sélectionner --</option><option value="PFE">PFE</option><option value="INITIATION">Initiation</option><option value="IMPROVEMENT">Perfectionnement</option><option value="SUMMER">Été</option></select></div>
+              <div class="form-group"><label>Domaine *</label><select [(ngModel)]="f.domain" name="domain" required><option value="">-- Sélectionner --</option><option value="info">Informatique</option><option value="elec">Génie électrique</option><option value="maint">Maintenance</option></select></div>
+            </div>
+          </div>
+          <div class="form-section"><h3>Structure d'accueil</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Unité organisationnelle *</label><select [(ngModel)]="f.unit" name="unit" required><option value="">-- Sélectionner --</option><option>Dir. Centrale RH</option><option>District Tunis</option><option>District Sfax</option></select></div>
+              <div class="form-group"><label>Lieu</label><input type="text" [(ngModel)]="f.location" name="location" placeholder="Adresse ou site" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Nombre de postes *</label><input type="number" [(ngModel)]="f.positions" name="positions" min="1" required /></div>
+              <div class="form-group"><label>Encadrant</label><input type="text" [(ngModel)]="f.supervisor" name="supervisor" placeholder="Nom de l'encadrant" /></div>
+            </div>
+          </div>
+          <div class="form-section"><h3>Description</h3>
+            <div class="form-group"><label>Objectifs</label><textarea [(ngModel)]="f.objectives" name="objectives" rows="3" placeholder="Objectifs du stage..."></textarea></div>
+            <div class="form-group"><label>Missions</label><textarea [(ngModel)]="f.missions" name="missions" rows="3" placeholder="Missions principales..."></textarea></div>
+            <div class="form-group"><label>Compétences requises</label><textarea [(ngModel)]="f.skills" name="skills" rows="2" placeholder="Ex : Java, Angular, SQL..."></textarea></div>
+          </div>
+          <div class="form-section"><h3>Dates</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Date début *</label><input type="date" [(ngModel)]="f.startDate" name="startDate" required /></div>
+              <div class="form-group"><label>Date fin *</label><input type="date" [(ngModel)]="f.endDate" name="endDate" required /></div>
+              <div class="form-group"><label>Date limite candidature *</label><input type="date" [(ngModel)]="f.deadline" name="deadline" required /></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <a routerLink="/app/projets-stage" class="btn-secondary">Annuler</a>
+            <button type="button" class="btn-secondary">Enregistrer brouillon</button>
+            <button type="submit" class="btn-primary"><i class="pi pi-check"></i> Créer le projet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  

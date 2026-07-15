@@ -1,0 +1,54 @@
+    <div class="page-header">
+      <div class="page-header-inner">
+        <h1>Opportunités de stage</h1>
+        <p>Découvrez nos projets de stage disponibles et trouvez celui qui correspond à votre profil.</p>
+        <div class="search-bar">
+          <i class="pi pi-search search-icon"></i>
+          <input type="text" placeholder="Rechercher par mot-clé, domaine, unité..." />
+          <button class="search-btn">Rechercher</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="catalogue-content">
+      <aside class="filters">
+        <h3>Filtres</h3>
+        <div class="filter-group">
+          <h4>Type de stage</h4>
+          <label><input type="checkbox" checked /> Projet de Fin d'Études (PFE)</label>
+          <label><input type="checkbox" checked /> Stage d'initiation</label>
+          <label><input type="checkbox" checked /> Stage de perfectionnement</label>
+          <label><input type="checkbox" /> Stage d'été</label>
+        </div>
+        <div class="filter-group">
+          <h4>Domaine</h4>
+          <label><input type="checkbox" checked /> Informatique</label>
+          <label><input type="checkbox" /> Génie électrique</label>
+          <label><input type="checkbox" /> Maintenance</label>
+          <label><input type="checkbox" /> Ressources humaines</label>
+        </div>
+      </aside>
+      <main class="projects-grid">
+        @for (p of projects; track p.id) {
+          <div class="project-card">
+            <div class="pc-header">
+              <span class="pc-type">{{ p.type }}</span>
+              <span class="pc-deadline">Clôture : {{ p.deadline }}</span>
+            </div>
+            <h2 class="pc-title">{{ p.title }}</h2>
+            <div class="pc-meta">
+              <span><i class="pi pi-map-marker"></i> {{ p.location }}</span>
+              <span><i class="pi pi-building"></i> {{ p.unit }}</span>
+            </div>
+            <p class="pc-desc">{{ p.desc }}</p>
+            <div class="pc-footer">
+              <div class="pc-tags">
+                @for (t of p.tags; track t) { <span class="tag">{{ t }}</span> }
+              </div>
+              <a [routerLink]="['/catalogue', p.id]" class="btn-primary">Voir détails</a>
+            </div>
+          </div>
+        }
+      </main>
+    </div>
+  

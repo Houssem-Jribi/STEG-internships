@@ -1,0 +1,61 @@
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-toggle" (click)="toggleSidebar.emit()" aria-label="Toggle sidebar">
+          <i class="pi pi-bars"></i>
+        </button>
+        <div class="topbar-breadcrumb hide-mobile">
+          <span class="breadcrumb-text">{{ 'nav.dashboard' | transloco }}</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Search -->
+        <div class="topbar-search hide-mobile">
+          <i class="pi pi-search topbar-search-icon"></i>
+          <input
+            type="text"
+            class="topbar-search-input"
+            [placeholder]="'common.search' | transloco"
+            aria-label="Recherche globale"
+          />
+        </div>
+
+        <!-- Language -->
+        <div class="topbar-lang">
+          <button
+            class="topbar-icon-btn"
+            (click)="cycleLang()"
+            [attr.aria-label]="'Changer la langue'"
+          >
+            <span class="lang-label">{{ currentLang().toUpperCase() }}</span>
+          </button>
+        </div>
+
+        <!-- Notifications -->
+        <button class="topbar-icon-btn" aria-label="Notifications" (click)="router.navigate(['/app/notifications'])">
+          <i class="pi pi-bell"></i>
+          <span class="topbar-badge">3</span>
+        </button>
+
+        <!-- Profile -->
+        <div class="topbar-profile" (click)="showMenu.update(v => !v)">
+          <div class="topbar-avatar">
+            {{ auth.user()?.firstName?.charAt(0) }}{{ auth.user()?.lastName?.charAt(0) }}
+          </div>
+          <span class="topbar-username hide-mobile">
+            {{ auth.user()?.firstName }} {{ auth.user()?.lastName }}
+          </span>
+          <i class="pi pi-chevron-down hide-mobile" style="font-size: 0.7rem; color: var(--steg-text-muted);"></i>
+
+          @if (showMenu()) {
+            <div class="topbar-menu">
+              <button class="topbar-menu-item" (click)="auth.logout()">
+                <i class="pi pi-sign-out"></i>
+                {{ 'common.logout' | transloco }}
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+  

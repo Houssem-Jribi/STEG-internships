@@ -1,0 +1,59 @@
+    <div class="steg-page">
+      <app-page-header title="Campagnes de stage" description="Gérez les campagnes de recrutement de stagiaires">
+        <a routerLink="/app/campagnes/nouveau" class="btn-primary">
+          <i class="pi pi-plus"></i> Nouvelle campagne
+        </a>
+      </app-page-header>
+
+      <!-- Stats -->
+      <div class="mini-stats">
+        <div class="mini-stat"><span class="ms-value">{{ campaigns.length }}</span><span class="ms-label">Total</span></div>
+        <div class="mini-stat"><span class="ms-value">{{ campaigns.filter(c => c.status === 'ACTIVE').length }}</span><span class="ms-label">Actives</span></div>
+        <div class="mini-stat"><span class="ms-value">{{ campaigns.filter(c => c.status === 'DRAFT').length }}</span><span class="ms-label">Brouillons</span></div>
+        <div class="mini-stat"><span class="ms-value">{{ campaigns.filter(c => c.status === 'CLOSED').length }}</span><span class="ms-label">Clôturées</span></div>
+      </div>
+
+      <!-- Table -->
+      <div class="steg-card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <i class="pi pi-search"></i>
+            <input type="text" placeholder="Rechercher une campagne..." (input)="onSearch($event)" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Référence</th>
+                <th>Titre</th>
+                <th>Projets</th>
+                <th>Statut</th>
+                <th>Créée le</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of filteredCampaigns(); track c.id) {
+                <tr>
+                  <td><code class="ref">{{ c.reference }}</code></td>
+                  <td><a [routerLink]="['/app/campagnes', c.id]" class="steg-link">{{ c.title }}</a></td>
+                  <td>{{ c.projectCount }}</td>
+                  <td><app-status-badge [status]="c.status" /></td>
+                  <td>{{ c.createdAt }}</td>
+                  <td>
+                    <div class="actions">
+                      <button class="icon-btn" title="Voir" [routerLink]="['/app/campagnes', c.id]"><i class="pi pi-eye"></i></button>
+                      <button class="icon-btn" title="Modifier"><i class="pi pi-pencil"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr><td colspan="6" class="empty-cell">Aucune campagne trouvée</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  

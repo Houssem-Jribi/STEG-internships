@@ -1,0 +1,67 @@
+    <div class="tracking-layout">
+      <div class="tracking-container">
+        <h1 class="page-title">Suivi de candidature</h1>
+        <p class="page-subtitle">Saisissez votre référence de candidature et votre adresse e-mail pour consulter l'état de votre dossier.</p>
+        
+        <div class="steg-card search-card">
+          <form class="search-form" (ngSubmit)="onSearch()">
+            <div class="form-group">
+              <label>Référence de candidature *</label>
+              <input type="text" [(ngModel)]="ref" name="ref" placeholder="Ex: CAND-2027-00428" required />
+            </div>
+            <div class="form-group">
+              <label>Adresse e-mail *</label>
+              <input type="email" [(ngModel)]="email" name="email" placeholder="Celle utilisée lors de la candidature" required />
+            </div>
+            <button type="submit" class="btn-primary" [disabled]="loading()">
+              @if (loading()) { <i class="pi pi-spinner pi-spin"></i> }
+              @else { <i class="pi pi-search"></i> }
+              Rechercher
+            </button>
+          </form>
+        </div>
+        
+        @if (result()) {
+          <div class="steg-card result-card">
+            <div class="result-header">
+              <div>
+                <h3 class="result-title">Développement d'un système de supervision SCADA</h3>
+                <span class="result-meta">Candidat : Amina Ben Salem</span>
+              </div>
+              <app-status-badge status="SUBMITTED" />
+            </div>
+            
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-icon bg-primary"><i class="pi pi-check"></i></div>
+                <div class="timeline-content">
+                  <h4>Candidature soumise</h4>
+                  <p>Votre dossier a été reçu et enregistré avec succès.</p>
+                  <span class="time">15 Janvier 2027</span>
+                </div>
+              </div>
+              <div class="timeline-item pending">
+                <div class="timeline-icon bg-light"><i class="pi pi-clock"></i></div>
+                <div class="timeline-content">
+                  <h4>Examen du dossier</h4>
+                  <p>Votre dossier est en cours d'examen par nos équipes RH et techniques.</p>
+                </div>
+              </div>
+              <div class="timeline-item pending">
+                <div class="timeline-icon bg-light"><i class="pi pi-calendar"></i></div>
+                <div class="timeline-content">
+                  <h4>Entretien (si présélectionné)</h4>
+                  <p>Vous serez contacté pour un entretien de validation.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="info-alert">
+              <i class="pi pi-info-circle"></i>
+              <p>Les délais de traitement peuvent varier de 2 à 4 semaines selon le nombre de candidatures reçues. Vous serez notifié par e-mail de tout changement de statut.</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  

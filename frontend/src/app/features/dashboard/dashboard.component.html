@@ -1,0 +1,70 @@
+    <div class="steg-page">
+      <app-page-header
+        [title]="getGreeting()"
+        [description]="getDashboardDescription()"
+      />
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        @for (stat of getStats(); track stat.label) {
+          <app-stat-card
+            [label]="stat.label"
+            [value]="stat.value"
+            [icon]="stat.icon"
+            [iconColor]="stat.iconColor"
+            [iconBg]="stat.iconBg"
+            [change]="stat.change"
+          />
+        }
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Recent items -->
+        <div class="steg-card dashboard-main">
+          <h3 class="card-title">{{ getRecentTitle() }}</h3>
+          <div class="recent-list">
+            @for (item of getRecentItems(); track item.id) {
+              <div class="recent-item">
+                <div class="recent-item-info">
+                  <span class="recent-item-ref">{{ item.reference }}</span>
+                  <span class="recent-item-title">{{ item.title }}</span>
+                  <span class="recent-item-date">{{ item.date }}</span>
+                </div>
+                <app-status-badge [status]="item.status" />
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Quick actions + Activity -->
+        <div class="dashboard-side">
+          <div class="steg-card">
+            <h3 class="card-title">Actions rapides</h3>
+            <div class="quick-actions">
+              @for (action of getQuickActions(); track action.label) {
+                <button class="quick-action-btn">
+                  <i [class]="action.icon"></i>
+                  {{ action.label }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="steg-card">
+            <h3 class="card-title">Activité récente</h3>
+            <div class="activity-list">
+              @for (activity of recentActivities; track activity.text) {
+                <div class="activity-item">
+                  <div class="activity-dot" [style.background]="activity.color"></div>
+                  <div>
+                    <span class="activity-text">{{ activity.text }}</span>
+                    <span class="activity-time">{{ activity.time }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  

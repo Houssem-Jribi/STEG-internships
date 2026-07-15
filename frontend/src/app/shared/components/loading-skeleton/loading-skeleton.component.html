@@ -1,0 +1,14 @@
+    <div class="skeleton-wrap">
+      @for (i of rows(); track i) {
+        <div class="skeleton-row">
+          @if (avatar()) {
+            <div class="skeleton skeleton-circle"></div>
+          }
+          <div class="skeleton-lines">
+            <div class="skeleton skeleton-line" style="width: 70%"></div>
+            <div class="skeleton skeleton-line" style="width: 40%"></div>
+          </div>
+        </div>
+      }
+    </div>
+  

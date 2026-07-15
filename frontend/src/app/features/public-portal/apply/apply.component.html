@@ -1,0 +1,71 @@
+    <div class="apply-layout">
+      <div class="apply-container">
+        <a [routerLink]="['/catalogue', '1']" class="back-link"><i class="pi pi-arrow-left"></i> Retour au projet</a>
+        <h1 class="apply-title">Soumettre votre candidature</h1>
+        <p class="apply-subtitle">Projet : Développement d'un système de supervision SCADA</p>
+        
+        <div class="steg-card">
+          <form class="apply-form">
+            <div class="form-section">
+              <h3>Informations personnelles</h3>
+              <div class="form-grid">
+                <div class="form-group"><label>Nom *</label><input type="text" required /></div>
+                <div class="form-group"><label>Prénom *</label><input type="text" required /></div>
+                <div class="form-group"><label>Numéro CIN ou Passeport *</label><input type="text" required /></div>
+                <div class="form-group"><label>Téléphone *</label><input type="tel" required /></div>
+                <div class="form-group full-width"><label>Adresse e-mail *</label><input type="email" required /></div>
+              </div>
+            </div>
+            
+            <div class="form-section">
+              <h3>Formation</h3>
+              <div class="form-grid">
+                <div class="form-group"><label>Université / Établissement *</label><input type="text" required /></div>
+                <div class="form-group"><label>Spécialité *</label><input type="text" required /></div>
+                <div class="form-group"><label>Niveau d'études *</label>
+                  <select required><option value="">-- Sélectionner --</option><option>Licence 3ème année</option><option>Master 2</option><option>Ingénieur 3ème année</option></select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-section">
+              <h3>Documents requis</h3>
+              <p style="font-size: 0.85rem; color: var(--steg-text-muted); margin-bottom: 1rem;">Formats acceptés : PDF uniquement. Taille max : 5 Mo par fichier.</p>
+              
+              <div class="doc-upload-grid">
+                <div class="doc-upload">
+                  <label>Curriculum Vitae (CV) *</label>
+                  <div class="file-input-wrapper">
+                    <input type="file" accept=".pdf" required />
+                    <div class="file-dummy"><i class="pi pi-upload"></i> Choisir un fichier</div>
+                  </div>
+                </div>
+                <div class="doc-upload">
+                  <label>Lettre de motivation *</label>
+                  <div class="file-input-wrapper">
+                    <input type="file" accept=".pdf" required />
+                    <div class="file-dummy"><i class="pi pi-upload"></i> Choisir un fichier</div>
+                  </div>
+                </div>
+                <div class="doc-upload full-width">
+                  <label>Attestation d'inscription *</label>
+                  <div class="file-input-wrapper">
+                    <input type="file" accept=".pdf" required />
+                    <div class="file-dummy"><i class="pi pi-upload"></i> Choisir un fichier</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-footer">
+              <label class="checkbox-label">
+                <input type="checkbox" required />
+                <span>Je certifie l'exactitude des informations fournies et j'accepte que mes données soient traitées dans le cadre de ma candidature à la STEG.</span>
+              </label>
+              <button type="button" class="btn-submit" (click)="onSubmit()">Soumettre ma candidature</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  

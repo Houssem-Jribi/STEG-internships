@@ -1,0 +1,16 @@
+    <div class="stat-card">
+      <div class="stat-icon-wrap" [style.background]="iconBg()">
+        <i [class]="icon()" [style.color]="iconColor()"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-label">{{ label() }}</span>
+        <span class="stat-value">{{ value() }}</span>
+        @if (change() !== undefined) {
+          <span class="stat-change" [class.positive]="(change() ?? 0) >= 0" [class.negative]="(change() ?? 0) < 0">
+            <i [class]="(change() ?? 0) >= 0 ? 'pi pi-arrow-up' : 'pi pi-arrow-down'"></i>
+            {{ change() }}%
+          </span>
+        }
+      </div>
+    </div>
+  

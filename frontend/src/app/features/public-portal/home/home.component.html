@@ -1,0 +1,108 @@
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">Plateforme officielle STEG</span>
+          <h1 class="hero-title">Construisez votre avenir au cœur du secteur énergétique tunisien</h1>
+          <p class="hero-subtitle">
+            Découvrez les opportunités de stage proposées par les différentes structures de la STEG
+            et suivez votre candidature facilement.
+          </p>
+          <div class="hero-actions">
+            <a routerLink="/catalogue" class="hero-btn primary">
+              <i class="pi pi-search"></i>
+              Explorer les opportunités
+            </a>
+            <a routerLink="/suivi" class="hero-btn secondary">
+              <i class="pi pi-eye"></i>
+              Suivre ma candidature
+            </a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          @for (stat of heroStats; track stat.label) {
+            <div class="hero-stat">
+              <span class="hero-stat-value">{{ stat.value }}</span>
+              <span class="hero-stat-label">{{ stat.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="section steps-section">
+      <div class="section-inner">
+        <h2 class="section-title">Votre parcours de candidature</h2>
+        <p class="section-subtitle">Un processus simple et transparent en 4 étapes</p>
+        <div class="steps-grid">
+          @for (step of steps; track step.num) {
+            <div class="step-card">
+              <div class="step-num">{{ step.num }}</div>
+              <i [class]="step.icon + ' step-icon'"></i>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.desc }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Domains -->
+    <section class="section domains-section">
+      <div class="section-inner">
+        <h2 class="section-title">Domaines de stage</h2>
+        <p class="section-subtitle">Des opportunités dans de nombreux domaines d'expertise</p>
+        <div class="domains-grid">
+          @for (domain of domains; track domain.name) {
+            <div class="domain-card">
+              <i [class]="domain.icon + ' domain-icon'"></i>
+              <span class="domain-name">{{ domain.name }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section advantages-section">
+      <div class="section-inner">
+        <h2 class="section-title">Pourquoi effectuer un stage à la STEG ?</h2>
+        <div class="advantages-grid">
+          @for (adv of advantages; track adv.title) {
+            <div class="advantage-card">
+              <i [class]="adv.icon + ' advantage-icon'"></i>
+              <h3>{{ adv.title }}</h3>
+              <p>{{ adv.desc }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section">
+      <div class="section-inner">
+        <h2 class="section-title">Questions fréquentes</h2>
+        <div class="faq-list">
+          @for (faq of faqs; track faq.q) {
+            <details class="faq-item">
+              <summary class="faq-question">{{ faq.q }}</summary>
+              <p class="faq-answer">{{ faq.a }}</p>
+            </details>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="cta-inner">
+        <h2>Prêt à commencer votre stage ?</h2>
+        <p>Consultez les projets disponibles et soumettez votre candidature dès aujourd'hui.</p>
+        <a routerLink="/catalogue" class="hero-btn primary">
+          Explorer les opportunités
+        </a>
+      </div>
+    </section>
+  

@@ -1,0 +1,17 @@
+    <div class="steg-page">
+      <app-page-header title="Affectations" description="Gérez les affectations des stagiaires aux unités organisationnelles">
+        <button class="btn-primary"><i class="pi pi-plus"></i> Nouvelle affectation</button>
+      </app-page-header>
+      <div class="capacity-grid">
+        @for (unit of units; track unit.name) {
+          <div class="steg-card capacity-card">
+            <h4>{{ unit.name }}</h4>
+            <div class="capacity-bar-wrap">
+              <div class="capacity-bar" [style.width.%]="(unit.used / unit.total) * 100" [class.warning]="unit.used / unit.total > 0.7" [class.danger]="unit.used / unit.total > 0.9"></div>
+            </div>
+            <span class="capacity-text">{{ unit.used }} / {{ unit.total }} postes utilisés</span>
+          </div>
+        }
+      </div>
+    </div>
+  

@@ -1,0 +1,5 @@
+<div class="steg-page"><app-page-header title="Notifications" description="Consultez vos notifications et alertes"><button class="btn-outline" (click)="markAllRead()"><i class="pi pi-check-circle"></i> Tout marquer comme lu</button></app-page-header>
+    <div class="notification-list">@for (n of notifications; track n.title) {
+      <div class="notification-item" [class.unread]="!n.read"><div class="notif-icon-wrap" [style.background]="n.bg"><i [class]="n.icon" [style.color]="n.color"></i></div>
+      <div class="notif-content"><strong class="notif-title">{{ n.title }}</strong><p class="notif-msg">{{ n.message }}</p><span class="notif-time">{{ n.time }}</span></div>
+      @if (!n.read) { <div class="unread-dot"></div> }</div>}</div></div>

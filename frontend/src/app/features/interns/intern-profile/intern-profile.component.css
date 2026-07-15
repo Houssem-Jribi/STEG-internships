@@ -1,0 +1,10 @@
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .ct { font-size: 0.9rem; font-weight: 600; margin: 0 0 1rem; color: var(--steg-text); }
+    .dg { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .df { display: flex; flex-direction: column; gap: 0.15rem; }
+    .dl { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--steg-text-muted); }
+    .dv { font-size: 0.85rem; color: var(--steg-text); }
+    .progress-wrap { height: 8px; background: var(--steg-border-light); border-radius: 4px; overflow: hidden; margin: 0.4rem 0; }
+    .progress-bar { height: 100%; background: var(--steg-primary); border-radius: 4px; }
+    @media (max-width: 768px) { .profile-grid { grid-template-columns: 1fr; } .dg { grid-template-columns: 1fr; } }
+  

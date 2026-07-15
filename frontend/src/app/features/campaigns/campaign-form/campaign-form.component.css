@@ -1,0 +1,14 @@
+    .form-layout { display: flex; flex-direction: column; gap: 1.5rem; }
+    .form-section-title { font-size: 0.9rem; font-weight: 600; color: var(--steg-text); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--steg-border-light); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--steg-text); margin-bottom: 0.35rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--steg-border); border-radius: var(--steg-radius);
+      font-size: 0.85rem; font-family: inherit; outline: none; transition: border-color var(--steg-transition);
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--steg-primary); box-shadow: 0 0 0 2px rgba(0,96,160,0.1); }
+    .form-actions { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--steg-border-light); }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; background: var(--steg-primary); color: white; border: none; border-radius: var(--steg-radius); font-size: 0.85rem; font-weight: 500; cursor: pointer; font-family: inherit; }
+    .btn-primary:hover { background: var(--steg-primary-dark); }
+    .btn-secondary { padding: 0.55rem 1rem; background: var(--steg-surface); color: var(--steg-text); border: 1px solid var(--steg-border); border-radius: var(--steg-radius); font-size: 0.85rem; text-decoration: none; font-family: inherit; cursor: pointer; }
+  

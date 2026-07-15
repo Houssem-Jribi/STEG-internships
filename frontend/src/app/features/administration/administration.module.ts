@@ -1,0 +1,17 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../shared/shared.module';
+import { AdministrationRoutingModule } from './administration-routing.module';
+import { AdminPageComponent } from './admin-page/admin-page.component';
+
+@NgModule({
+  declarations: [
+    AdminPageComponent,
+  ],
+  imports: [
+    CommonModule,
+    SharedModule,
+    AdministrationRoutingModule,
+  ],
+})
+export class AdministrationModule {}

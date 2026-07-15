@@ -1,0 +1,30 @@
+    <div class="steg-page">
+      <app-page-header title="Journal d'audit" description="Traçabilité des actions effectuées sur la plateforme" />
+      <div class="steg-card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Horodatage</th>
+                <th>Utilisateur</th>
+                <th>Action</th>
+                <th>Entité</th>
+                <th>Adresse IP</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of logs; track l.id) {
+                <tr>
+                  <td>{{ l.timestamp }}</td>
+                  <td><strong>{{ l.user }}</strong><br><span style="font-size: 0.7rem; color: var(--steg-text-muted);">{{ l.role }}</span></td>
+                  <td><span class="action-badge" [attr.data-type]="l.type">{{ l.action }}</span></td>
+                  <td>{{ l.entity }}</td>
+                  <td style="font-family: monospace; font-size: 0.75rem;">{{ l.ip }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  

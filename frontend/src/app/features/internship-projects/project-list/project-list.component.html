@@ -1,0 +1,38 @@
+    <div class="steg-page">
+      <app-page-header title="Projets de stage" description="Consultez et gérez les projets de stage disponibles">
+        <a routerLink="/app/projets-stage/nouveau" class="btn-primary"><i class="pi pi-plus"></i> Nouveau projet</a>
+      </app-page-header>
+      <div class="steg-card">
+        <div class="table-toolbar">
+          <div class="search-box"><i class="pi pi-search"></i><input type="text" placeholder="Rechercher..." (input)="onSearch($event)" /></div>
+          <div class="filter-chips">
+            @for (s of statuses; track s) {
+              <button class="chip" [class.active]="filterStatus() === s" (click)="filterStatus.set(filterStatus() === s ? '' : s)">{{ statusLabels[s] || s }}</button>
+            }
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Référence</th><th>Titre</th><th>Unité</th><th>Type</th><th>Postes</th><th>Candidatures</th><th>Date limite</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (p of filtered(); track p.id) {
+                <tr>
+                  <td><code class="ref">{{ p.reference }}</code></td>
+                  <td><a [routerLink]="['/app/projets-stage', p.id]" class="steg-link">{{ p.title }}</a></td>
+                  <td>{{ p.unit }}</td>
+                  <td>{{ p.type }}</td>
+                  <td>{{ p.positions }}</td>
+                  <td>{{ p.applications }}</td>
+                  <td>{{ p.deadline }}</td>
+                  <td><app-status-badge [status]="p.status" /></td>
+                  <td><button class="icon-btn" [routerLink]="['/app/projets-stage', p.id]"><i class="pi pi-eye"></i></button></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="9" class="empty-cell">Aucun projet trouvé</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  

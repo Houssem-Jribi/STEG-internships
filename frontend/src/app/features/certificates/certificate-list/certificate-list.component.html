@@ -1,0 +1,3 @@
+<div class="steg-page"><app-page-header title="Attestations de stage" description="Générez et gérez les attestations de fin de stage"><button class="btn-primary"><i class="pi pi-plus"></i> Générer</button></app-page-header>
+    <div class="steg-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Référence</th><th>Stagiaire</th><th>Projet</th><th>Période</th><th>Statut</th><th>Actions</th></tr></thead>
+    <tbody>@for (c of certs; track c.ref) {<tr><td><code class="ref">{{ c.ref }}</code></td><td>{{ c.intern }}</td><td>{{ c.project }}</td><td>{{ c.period }}</td><td><app-status-badge [status]="c.status" /></td><td><button class="icon-btn" title="Télécharger"><i class="pi pi-download"></i></button></td></tr>}</tbody></table></div></div></div>

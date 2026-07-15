@@ -1,0 +1,42 @@
+    <div class="verify-layout">
+      <div class="verify-container">
+        <div class="header-icon"><i class="pi pi-verified"></i></div>
+        <h1 class="page-title">Vérification d'attestation de stage</h1>
+        <p class="page-subtitle">Vérifiez l'authenticité d'une attestation de stage émise par la STEG en saisissant le code de vérification unique.</p>
+        
+        <div class="steg-card search-card">
+          <form class="search-form" (ngSubmit)="onVerify()">
+            <div class="form-group">
+              <label>Code de vérification *</label>
+              <input type="text" [(ngModel)]="code" name="code" placeholder="Ex: ATT-STEG-2027-00128" required />
+              <span class="hint">Ce code est situé en bas à gauche de l'attestation.</span>
+            </div>
+            <button type="submit" class="btn-primary" [disabled]="loading()">
+              @if (loading()) { <i class="pi pi-spinner pi-spin"></i> }
+              @else { <i class="pi pi-shield"></i> }
+              Vérifier l'authenticité
+            </button>
+          </form>
+        </div>
+        
+        @if (result()) {
+          <div class="steg-card result-card success">
+            <div class="result-icon"><i class="pi pi-check-circle"></i></div>
+            <div class="result-content">
+              <h3>Attestation authentique</h3>
+              <p class="result-desc">Le document portant la référence <strong>{{ code }}</strong> est une attestation officielle délivrée par la STEG.</p>
+              
+              <div class="cert-details">
+                <div class="detail-row"><span class="dl">Stagiaire</span><span class="dv">Sarra Ben Ali</span></div>
+                <div class="detail-row"><span class="dl">Type de stage</span><span class="dv">Stage de perfectionnement</span></div>
+                <div class="detail-row"><span class="dl">Projet</span><span class="dv">Audit de sécurité réseau</span></div>
+                <div class="detail-row"><span class="dl">Période</span><span class="dv">Du 01 Janvier 2027 au 30 Juin 2027</span></div>
+                <div class="detail-row"><span class="dl">Structure d'accueil</span><span class="dv">District Tunis</span></div>
+                <div class="detail-row"><span class="dl">Date de délivrance</span><span class="dv">05 Juillet 2027</span></div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  

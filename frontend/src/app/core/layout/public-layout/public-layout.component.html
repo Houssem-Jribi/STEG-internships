@@ -1,0 +1,57 @@
+    <div class="public-layout">
+      <!-- Header -->
+      <header class="public-header">
+        <div class="public-header-inner">
+          <a routerLink="/" class="public-brand">
+            <img src="assets/branding/steg-logo.png" alt="STEG" class="public-logo" />
+            <div class="public-brand-text">
+              <span class="public-brand-title">STEG Internships 360</span>
+              <span class="public-brand-sub">Plateforme de gestion des stages</span>
+            </div>
+          </a>
+          <nav class="public-nav hide-mobile" aria-label="Navigation publique">
+            <a routerLink="/" class="public-nav-link">Accueil</a>
+            <a routerLink="/catalogue" class="public-nav-link">Opportunités</a>
+            <a routerLink="/suivi" class="public-nav-link">Suivi candidature</a>
+            <a routerLink="/verification-attestation" class="public-nav-link">Vérification</a>
+          </nav>
+          <div class="public-actions">
+            <a routerLink="/connexion" class="public-login-btn">
+              <i class="pi pi-sign-in"></i>
+              Connexion
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="public-content">
+        <router-outlet />
+      </main>
+
+      <!-- Footer -->
+      <footer class="public-footer">
+        <div class="public-footer-inner">
+          <div class="footer-brand">
+            <img src="assets/branding/steg-logo.png" alt="STEG" class="footer-logo" />
+            <p class="footer-desc">Société Tunisienne de l'Électricité et du Gaz — Plateforme de gestion centralisée des stages.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Liens utiles</h4>
+            <a routerLink="/catalogue">Opportunités de stage</a>
+            <a routerLink="/suivi">Suivi de candidature</a>
+            <a routerLink="/verification-attestation">Vérification d'attestation</a>
+          </div>
+          <div class="footer-links">
+            <h4>Contact</h4>
+            <p>38, Rue Kamel Ataturk — Tunis</p>
+            <p>contact&#64;steg.com.tn</p>
+            <p>+216 71 341 311</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2027 STEG — Tous droits réservés</p>
+        </div>
+      </footer>
+    </div>
+  

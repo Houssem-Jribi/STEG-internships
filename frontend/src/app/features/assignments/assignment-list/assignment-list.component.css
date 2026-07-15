@@ -1,0 +1,9 @@
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; background: var(--steg-primary); color: white; border: none; border-radius: var(--steg-radius); font-size: 0.85rem; font-weight: 500; cursor: pointer; font-family: inherit; }
+    .capacity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .capacity-card h4 { font-size: 0.9rem; font-weight: 600; margin: 0 0 0.75rem; color: var(--steg-text); }
+    .capacity-bar-wrap { height: 8px; background: var(--steg-border-light); border-radius: 4px; overflow: hidden; margin-bottom: 0.4rem; }
+    .capacity-bar { height: 100%; background: var(--steg-primary); border-radius: 4px; transition: width 0.5s ease; }
+    .capacity-bar.warning { background: var(--steg-warning); }
+    .capacity-bar.danger { background: var(--steg-danger); }
+    .capacity-text { font-size: 0.75rem; color: var(--steg-text-muted); }
+  

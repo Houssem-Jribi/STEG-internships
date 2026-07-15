@@ -49,30 +49,10 @@ const STATUS_MAP: Record<string, { label: string; cssClass: string }> = {
 
 @Component({
   selector: 'app-status-badge',
-  standalone: true,
+  standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <span class="status-badge" [class]="getClass()">{{ getLabel() }}</span>
-  `,
-  styles: [`
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.2rem 0.6rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .badge-draft { background: #F0F4F8; color: #627D98; }
-    .badge-active { background: #E8F2FA; color: #0060A0; }
-    .badge-info { background: #E8F2FA; color: #0060A0; }
-    .badge-success { background: #ECFDF5; color: #15803D; }
-    .badge-warning { background: #FFFBEB; color: #B7791F; }
-    .badge-danger { background: #FEF2F2; color: #C53030; }
-    .badge-closed { background: #F0F4F8; color: #627D98; }
-    .badge-archived { background: #F0F4F8; color: #9FB3C8; }
-  `],
+  templateUrl: './status-badge.component.html',
+  styleUrls: ['./status-badge.component.css'],
 })
 export class StatusBadgeComponent {
   readonly status = input.required<string>();

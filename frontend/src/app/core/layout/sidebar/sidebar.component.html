@@ -1,0 +1,55 @@
+    <aside class="sidebar" [class.collapsed]="collapsed()" [class.mobile-open]="mobileOpen()">
+      <!-- Brand -->
+      <div class="sidebar-brand">
+        <img src="assets/branding/steg-logo.png" alt="STEG" class="sidebar-logo" />
+        @if (!collapsed()) {
+          <div class="sidebar-brand-text">
+            <span class="sidebar-title">STEG Internships</span>
+            <span class="sidebar-subtitle">360</span>
+          </div>
+        }
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav" role="navigation" aria-label="Navigation principale">
+        @for (item of nav.items(); track item.route) {
+          <a
+            class="sidebar-item"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [attr.aria-label]="item.label | transloco"
+            (click)="onItemClick()"
+          >
+            <i [class]="item.icon" class="sidebar-item-icon"></i>
+            @if (!collapsed()) {
+              <span class="sidebar-item-label">{{ item.label | transloco }}</span>
+            }
+            @if (!collapsed() && item.badge) {
+              <span class="sidebar-badge">{{ item.badge }}</span>
+            }
+          </a>
+        }
+      </nav>
+
+      <!-- Footer -->
+      <div class="sidebar-footer">
+        @if (!collapsed()) {
+          <div class="sidebar-user">
+            <div class="sidebar-user-avatar">
+              {{ auth.user()?.firstName?.charAt(0) }}{{ auth.user()?.lastName?.charAt(0) }}
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name">{{ auth.user()?.firstName }} {{ auth.user()?.lastName }}</span>
+              <span class="sidebar-user-role">{{ auth.user()?.role }}</span>
+            </div>
+          </div>
+        }
+        <button class="sidebar-item sidebar-logout" (click)="auth.logout()" aria-label="Déconnexion">
+          <i class="pi pi-sign-out sidebar-item-icon"></i>
+          @if (!collapsed()) {
+            <span class="sidebar-item-label">{{ 'common.logout' | transloco }}</span>
+          }
+        </button>
+      </div>
+    </aside>
+  

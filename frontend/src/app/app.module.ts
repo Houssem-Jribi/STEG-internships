@@ -1,16 +1,24 @@
-import { ApplicationConfig, isDevMode } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { NgModule, isDevMode } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
 import { provideTransloco } from '@jsverse/transloco';
 import Aura from '@primeuix/themes/aura';
-import { routes } from './app.routes';
+
+import { AppComponent } from './app.component';
+import { AppRoutingModule } from './app-routing.module';
+import { CoreModule } from './core/core.module';
 import { TranslocoHttpLoader } from './core/configuration/transloco-loader';
 
-export const appConfig: ApplicationConfig = {
+@NgModule({
+  declarations: [AppComponent],
+  imports: [
+    BrowserModule,
+    CoreModule,
+    AppRoutingModule,
+  ],
   providers: [
-    provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withFetch()),
     provideAnimationsAsync(),
     providePrimeNG({
@@ -32,4 +40,6 @@ export const appConfig: ApplicationConfig = {
       loader: TranslocoHttpLoader,
     }),
   ],
-};
+  bootstrap: [AppComponent],
+})
+export class AppModule {}
