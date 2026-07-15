@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "dashboard": "لوحة القيادة",
+    "campaigns": "الحملات",
+    "projects": "مشاريع التربصات",
+    "applications": "الترشحات",
+    "interviews": "المقابلات",
+    "assignments": "التعيينات",
+    "interns": "المتربصون",
+    "tasks": "المهام",
+    "attendance": "الحضور",
+    "documents": "الوثائق",
+    "agreements": "الاتفاقيات",
+    "evaluations": "التقييمات",
+    "allowances": "المنح",
+    "certificates": "الشهادات",
+    "archives": "الأرشيف",
+    "reports": "التقارير",
+    "notifications": "الإشعارات",
+    "administration": "الإدارة",
+    "audit": "سجل التدقيق"
+  },
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "search": "بحث...",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "submit": "إرسال",
+    "close": "إغلاق",
+    "all": "الكل",
+    "apply": "تطبيق"
+  },
+  "status": {
+    "DRAFT": "مسودة",
+    "ACTIVE": "نشطة",
+    "CLOSED": "مغلقة",
+    "ARCHIVED": "مؤرشفة"
+  },
+  "pages": {
+    "dashboard_title": "لوحة القيادة",
+    "login_title": "تسجيل الدخول"
+  }
+}

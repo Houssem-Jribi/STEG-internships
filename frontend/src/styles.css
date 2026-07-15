@@ -1,0 +1,257 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   STEG Internships 360 — Design Tokens
+   ============================================================ */
+
+:root {
+  /* Brand colors */
+  --steg-primary: #0060A0;
+  --steg-primary-dark: #004F86;
+  --steg-primary-light: #E8F2FA;
+  --steg-accent: #E02020;
+  --steg-accent-dark: #B91C1C;
+  --steg-accent-light: #FDE8E8;
+
+  /* Surfaces */
+  --steg-background: #F5F8FB;
+  --steg-surface: #FFFFFF;
+  --steg-surface-hover: #F0F4F8;
+
+  /* Text */
+  --steg-text: #102A43;
+  --steg-text-muted: #627D98;
+  --steg-text-light: #9FB3C8;
+
+  /* Borders & dividers */
+  --steg-border: #DCE5ED;
+  --steg-border-light: #E8EFF5;
+
+  /* Status colors */
+  --steg-success: #15803D;
+  --steg-success-bg: #ECFDF5;
+  --steg-warning: #B7791F;
+  --steg-warning-bg: #FFFBEB;
+  --steg-danger: #C53030;
+  --steg-danger-bg: #FEF2F2;
+  --steg-info: #0060A0;
+  --steg-info-bg: #E8F2FA;
+
+  /* Shadows */
+  --steg-shadow-sm: 0 1px 2px rgba(16, 42, 67, 0.05);
+  --steg-shadow: 0 1px 3px rgba(16, 42, 67, 0.08), 0 1px 2px rgba(16, 42, 67, 0.04);
+  --steg-shadow-md: 0 4px 6px rgba(16, 42, 67, 0.06), 0 2px 4px rgba(16, 42, 67, 0.04);
+  --steg-shadow-lg: 0 10px 15px rgba(16, 42, 67, 0.06), 0 4px 6px rgba(16, 42, 67, 0.03);
+
+  /* Spacing */
+  --steg-sidebar-width: 270px;
+  --steg-sidebar-collapsed: 70px;
+  --steg-topbar-height: 60px;
+
+  /* Radii */
+  --steg-radius-sm: 6px;
+  --steg-radius: 8px;
+  --steg-radius-lg: 12px;
+  --steg-radius-xl: 16px;
+
+  /* Transitions */
+  --steg-transition: 200ms ease;
+  --steg-transition-slow: 300ms ease;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--steg-text);
+  background: var(--steg-background);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--steg-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--steg-text-muted);
+}
+
+/* ============================================================
+   PrimeNG Theme Overrides
+   ============================================================ */
+
+.p-button {
+  border-radius: var(--steg-radius) !important;
+  font-weight: 500 !important;
+  transition: all var(--steg-transition) !important;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background: var(--steg-surface) !important;
+  color: var(--steg-text-muted) !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  border-color: var(--steg-border-light) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+  transition: background var(--steg-transition) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--steg-surface-hover) !important;
+}
+
+.p-card {
+  border-radius: var(--steg-radius-lg) !important;
+  box-shadow: var(--steg-shadow) !important;
+  border: 1px solid var(--steg-border-light) !important;
+}
+
+.p-dialog .p-dialog-header {
+  border-bottom: 1px solid var(--steg-border-light) !important;
+}
+
+.p-inputtext,
+.p-select,
+.p-textarea {
+  border-radius: var(--steg-radius) !important;
+  border-color: var(--steg-border) !important;
+  transition: border-color var(--steg-transition), box-shadow var(--steg-transition) !important;
+}
+
+.p-inputtext:focus,
+.p-select:focus,
+.p-textarea:focus {
+  border-color: var(--steg-primary) !important;
+  box-shadow: 0 0 0 2px rgba(0, 96, 160, 0.15) !important;
+}
+
+.p-toast {
+  z-index: 10000 !important;
+}
+
+/* ============================================================
+   Utility classes
+   ============================================================ */
+
+.steg-card {
+  background: var(--steg-surface);
+  border: 1px solid var(--steg-border-light);
+  border-radius: var(--steg-radius-lg);
+  box-shadow: var(--steg-shadow-sm);
+  padding: 1.5rem;
+}
+
+.steg-page {
+  padding: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.steg-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--steg-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.steg-link {
+  color: var(--steg-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--steg-transition);
+}
+
+.steg-link:hover {
+  color: var(--steg-primary-dark);
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   RTL support
+   ============================================================ */
+
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ============================================================
+   Focus visible
+   ============================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--steg-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Responsive helpers
+   ============================================================ */
+
+.hide-mobile {
+  display: block;
+}
+
+.show-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+  .show-mobile {
+    display: block !important;
+  }
+  .steg-page {
+    padding: 1rem;
+  }
+}

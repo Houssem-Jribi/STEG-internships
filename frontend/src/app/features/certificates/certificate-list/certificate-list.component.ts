@@ -1,0 +1,12 @@
+import { Component, ChangeDetectionStrategy } from '@angular/core'; import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component'; import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
+@Component({ selector: 'app-certificate-list', standalone: true, imports: [PageHeaderComponent, StatusBadgeComponent], changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<div class="steg-page"><app-page-header title="Attestations de stage" description="Générez et gérez les attestations de fin de stage"><button class="btn-primary"><i class="pi pi-plus"></i> Générer</button></app-page-header>
+    <div class="steg-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Référence</th><th>Stagiaire</th><th>Projet</th><th>Période</th><th>Statut</th><th>Actions</th></tr></thead>
+    <tbody>@for (c of certs; track c.ref) {<tr><td><code class="ref">{{ c.ref }}</code></td><td>{{ c.intern }}</td><td>{{ c.project }}</td><td>{{ c.period }}</td><td><app-status-badge [status]="c.status" /></td><td><button class="icon-btn" title="Télécharger"><i class="pi pi-download"></i></button></td></tr>}</tbody></table></div></div></div>`,
+  styles: [`.btn-primary{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1rem;background:var(--steg-primary);color:#fff;border:none;border-radius:var(--steg-radius);font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit}.table-wrap{overflow-x:auto}.data-table{width:100%;border-collapse:collapse}.data-table th{text-align:left;padding:.6rem .75rem;font-size:.75rem;font-weight:600;text-transform:uppercase;color:var(--steg-text-muted);border-bottom:2px solid var(--steg-border-light)}.data-table td{padding:.7rem .75rem;border-bottom:1px solid var(--steg-border-light);font-size:.85rem}.data-table tbody tr:hover{background:var(--steg-surface-hover)}.ref{font-size:.75rem;background:var(--steg-background);padding:.15rem .4rem;border-radius:4px}.icon-btn{background:none;border:1px solid var(--steg-border-light);border-radius:var(--steg-radius-sm);padding:.35rem;cursor:pointer;color:var(--steg-text-muted)}.icon-btn:hover{color:var(--steg-primary);border-color:var(--steg-primary)}`],
+})
+export class CertificateListComponent {
+  certs = [
+    { ref: 'ATT-STEG-2027-00128', intern: 'Sarra Ben Ali', project: 'Audit sécurité', period: 'Janv. — Juin 2027', status: 'GENERATED' },
+  ];
+}
